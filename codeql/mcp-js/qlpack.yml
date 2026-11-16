@@ -1,0 +1,5 @@
+name: stillmarcus24/mcp-js
+version: 0.1.0
+description: MCP-aware CodeQL taint queries - command injection, SQL injection, and path traversal via MCP tool arguments. CodeQL does not model MCP; this pack does.
+dependencies:
+  codeql/javascript-all: "*"
