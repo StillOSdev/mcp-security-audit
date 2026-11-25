@@ -13,6 +13,14 @@ inputs:
     description: 'Fail the job if any taint flow is found'
     required: false
     default: 'true'
+  license-key:
+    description: 'StillOS MCP Rule Feed key. Optional. Without it the free CodeQL scan runs exactly as before. With it the extended rule pack also runs. An expired or unreachable feed is reported in feed-verdict and never becomes a silent pass.'
+    required: false
+    default: ''
+  feed-url:
+    description: 'Rule feed base URL'
+    required: false
+    default: 'https://stillosdigitalholdings.com/rulefeed'
 outputs:
   verdict:
     description: 'CLEAN, FINDINGS, or NO_SOURCE. NO_SOURCE means nothing was scanned and is never a silent pass.'
@@ -26,9 +34,18 @@ outputs:
   sql:
     description: 'Count of CWE-89 SQL-injection flows'
     value: ${{ steps.scan.outputs.sql }}
+  feed-verdict:
+    description: 'Rule feed stage: NO_KEY, CLEAN, CANDIDATES, KEY_EXPIRED, KEY_UNKNOWN, FEED_UNAVAILABLE, ENGINE_DIGEST_MISMATCH, ENGINE_ERROR, or NOT_RUN. Never silently empty.'
+    value: ${{ steps.scan.outputs.feed_verdict }}
+  feed-candidates:
+    description: 'Count of extended-pack candidates. A candidate is a shape present in source, not a proven reachable vulnerability.'
+    value: ${{ steps.scan.outputs.feed_candidates }}
+  feed-rules:
+    description: 'Number of extended rules actually applied'
+    value: ${{ steps.scan.outputs.feed_rules }}
 runs:
   using: 'composite'
   steps:
     - id: scan
       shell: bash
-      run: ${{ github.action_path }}/scan.sh "${{ inputs.source-root }}" "${{ inputs.fail-on-finding }}"
+      run: ${{ github.action_path }}/scan.sh "${{ inputs.source-root }}" "${{ inputs.fail-on-finding }}" "${{ inputs.license-key }}" "${{ inputs.feed-url }}"
