@@ -1,3 +1,5 @@
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/StillOSdev/mcp-security-audit/badge)](https://securityscorecards.dev/viewer/?uri=github.com/StillOSdev/mcp-security-audit)
+
 # MCP Security Audit (GitHub Action)
 
 Taint-scan an MCP server for arbitrary file write, command injection, and SQL
